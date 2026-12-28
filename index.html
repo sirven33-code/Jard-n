@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a17">
+  <title>Donde florece el infinito</title>
+  <link rel="stylesheet" href="motor/motor.css">
+  <link rel="stylesheet" href="motor/npc.css">
+  <link rel="stylesheet" href="motor/aventura/aventura.css">
+  <link rel="stylesheet" href="estilo-jardin.css">
+</head>
+<body>
+  <canvas id="gl" aria-label="Mundo 3D del jardín"></canvas>
+  <main id="portada">
+    <section class="portada-caja">
+      <p class="sobrelinea">UN MUNDO PARA EXPLORAR</p>
+      <h1>Donde florece<br><em>el infinito</em></h1>
+      <p class="descripcion">Un jardín de flores, senderos, faroles y luciérnagas. Encuentra al cuidador y descubre la flor que nunca se marchita.</p>
+      <button id="entrar" type="button" disabled>Preparando el jardín…</button>
+      <p id="estado" role="status" aria-live="polite">Cargando el motor y los recursos.</p>
+      <p class="nota">WASD para moverte · Ratón para mirar · E para interactuar</p>
+    </section>
+  </main>
+
+  <script src="libs/three.min.js"></script>
+  <script src="libs/gsap.min.js"></script>
+  <script src="galaxia/sistema/galaxia-sistema.js"></script>
+  <script src="motor/sesion.js"></script>
+  <script src="motor/nucleo.js"></script>
+  <script src="motor/entrada.js"></script>
+  <script src="motor/tactil.js"></script>
+  <script src="motor/fisica.js"></script>
+  <script src="motor/camara.js"></script>
+  <script src="motor/personaje.js"></script>
+  <script src="motor/interaccion.js"></script>
+  <script src="motor/hud.js"></script>
+  <script src="motor/personajes.js"></script>
+  <script src="motor/retrato.js"></script>
+  <script src="motor/npc.js"></script>
+  <script src="motor/voces.js"></script>
+  <script src="motor/dialogo.js"></script>
+  <script src="motor/portales.js"></script>
+  <script src="motor/motor.js"></script>
+  <script src="galaxia/ambiente/galaxia-ambiente.js"></script>
+  <script src="motor/aventura/progreso.js"></script>
+  <script src="motor/aventura/arte.js"></script>
+  <script src="motor/aventura/jardin.js"></script>
+  <script src="motor/aventura/detalles-jardin.js"></script>
+  <script src="motor/aventura/paisajes-jardin.js"></script>
+  <script src="motor/aventura/aventura.js"></script>
+  <script>
+    (() => {
+      const boton = document.getElementById('entrar');
+      const estado = document.getElementById('estado');
+      const portada = document.getElementById('portada');
+      const canvas = document.getElementById('gl');
+      window.addEventListener('error', e => {
+        if (e.target && e.target !== window) return;
+        estado.textContent = 'Error al cargar: ' + (e.message || 'revisa los archivos del proyecto.');
+      });
+      window.addEventListener('unhandledrejection', e => {
+        estado.textContent = 'Error: ' + (e.reason?.message || e.reason || 'no se pudo iniciar el jardín.');
+      });
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({canvas, antialias:false, alpha:true, powerPreference:'high-performance'});
+        renderer.setClearColor(0x000000, 0);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        Motor.iniciar({renderer});
+        window.addEventListener('resize', () => renderer.setSize(window.innerWidth, window.innerHeight, false));
+      } catch (e) {
+        estado.textContent = 'Este navegador no pudo iniciar WebGL. Prueba con Chrome o Edge actualizado.';
+        boton.textContent = 'No disponible';
+        return;
+      }
+      Motor.on('salio', () => {
+        document.body.classList.remove('modo-juego');
+        portada.classList.remove('oculta');
+        boton.disabled = false;
+        boton.textContent = 'Volver a entrar al jardín';
+        estado.textContent = 'El jardín está listo.';
+      });
+      Motor.Aventura.listo.then(ok => {
+        if (ok) {
+          boton.disabled = false;
+          boton.textContent = 'Entrar al jardín';
+          estado.textContent = 'El jardín está listo para explorarse.';
+          window.__JARDIN_LISTO__ = true;
+        } else {
+          estado.textContent = 'No se pudieron cargar los datos del jardín. Ejecuta el archivo INICIAR-JARDIN.bat.';
+        }
+      });
+      boton.addEventListener('click', async () => {
+        boton.disabled = true;
+        estado.textContent = 'Abriendo el portal…';
+        const listo = await Motor.Aventura.listo;
+        if (!listo) {
+          boton.disabled = false;
+          estado.textContent = 'No se pudo iniciar. Revisa las instrucciones.';
+          return;
+        }
+        document.body.classList.add('modo-juego');
+        portada.classList.add('oculta');
+        if (!Motor.entrar('jardin-eterno')) {
+          document.body.classList.remove('modo-juego');
+          portada.classList.remove('oculta');
+          boton.disabled = false;
+          estado.textContent = 'No se pudo abrir el jardín. Revisa la consola del navegador.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

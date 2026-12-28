@@ -1,0 +1,248 @@
+{
+  "esquema": "galaxia-ambiente/1",
+  "version": "1.0.0",
+  "id": "jardin-eterno",
+  "nombre": "Donde florece el infinito",
+  "ciclo": {
+    "activo": true,
+    "duracion": 360,
+    "horaInicial": 17.25
+  },
+  "fases": {
+    "dia": {
+      "cenit": "#4189d7",
+      "horizonte": "#ffefdc",
+      "solColor": "#fff1c9",
+      "solIntensidad": 0.82,
+      "hemiCielo": "#cfe6ff",
+      "hemiSuelo": "#84786d",
+      "hemiIntensidad": 0.85,
+      "nieblaDensidad": 0.0074,
+      "nieblaColor": "#c2d7e8"
+    },
+    "tarde": {
+      "cenit": "#503780",
+      "horizonte": "#ffbbb0",
+      "solColor": "#ffb785",
+      "hemiCielo": "#ffe3f3",
+      "hemiSuelo": "#ab8191",
+      "nubesColor": "#ff8fa9",
+      "nieblaDensidad": 0.0083,
+      "hemiIntensidad": 0.92,
+      "nubesOpacidad": 0.45,
+      "solIntensidad": 0.83,
+      "nieblaColor": "#ffb8bd"
+    },
+    "noche": {
+      "cenit": "#0b153d",
+      "horizonte": "#4e6a9e",
+      "solColor": "#a1baff",
+      "solIntensidad": 0.77,
+      "hemiCielo": "#6184d7",
+      "hemiSuelo": "#414c8a",
+      "hemiIntensidad": 0.86,
+      "nieblaDensidad": 0.0127,
+      "nubesColor": "#7294c6",
+      "nubesOpacidad": 0.32,
+      "nieblaColor": "#425b8e"
+    }
+  },
+  "viento": {
+    "direccion": 30,
+    "fuerza": 0.35,
+    "rafagas": 0.4,
+    "frecuencia": 0.25
+  },
+  "suelo": {
+    "radio": 90,
+    "rugosidad": 0.95,
+    "textura": {
+      "tipo": "cesped",
+      "colores": [
+        "#5f8f3a",
+        "#7bb04a",
+        "#4c7a30",
+        "#8cc152"
+      ],
+      "repeticion": [
+        18,
+        18
+      ]
+    }
+  },
+  "nubes": {
+    "cantidad": 17,
+    "altura": [
+      45,
+      120
+    ],
+    "escala": [
+      40,
+      90
+    ],
+    "velocidad": 1
+  },
+  "estrellas": {
+    "cantidad": 1400,
+    "colores": [
+      "#ffffff",
+      "#ffeeba",
+      "#bcd2ff"
+    ]
+  },
+  "particulas": [
+    {
+      "id": "polen",
+      "forma": "circulo",
+      "colores": [
+        "#fff59d",
+        "#ffe082"
+      ],
+      "cantidad": 260,
+      "tamano": 0.2,
+      "alpha": 0.8,
+      "area": [
+        28,
+        9,
+        28
+      ],
+      "altura": 4,
+      "velocidad": [
+        0,
+        0.25,
+        0
+      ],
+      "oscilacion": {
+        "amp": 0.5,
+        "frec": 0.8
+      },
+      "viento": 1,
+      "cuando": [
+        "dia",
+        "tarde"
+      ]
+    },
+    {
+      "id": "luciernagas",
+      "forma": "circulo",
+      "colores": [
+        "#ccff90",
+        "#f4ff81"
+      ],
+      "cantidad": 90,
+      "tamano": 0.28,
+      "alpha": 0.95,
+      "area": [
+        24,
+        5,
+        24
+      ],
+      "altura": 2.5,
+      "velocidad": [
+        0,
+        0,
+        0
+      ],
+      "oscilacion": {
+        "amp": 1.1,
+        "frec": 1.1
+      },
+      "viento": 0.3,
+      "cuando": [
+        "noche"
+      ]
+    },
+    {
+      "id": "petalos",
+      "forma": "petalo",
+      "mezcla": "normal",
+      "colores": [
+        "#ff8ca7",
+        "#ffb2c3",
+        "#ffddd2",
+        "#fff2bb"
+      ],
+      "cantidad": 325,
+      "tamano": 0.23,
+      "alpha": 0.92,
+      "area": [
+        17,
+        7,
+        17
+      ],
+      "altura": 5,
+      "velocidad": [
+        0.54,
+        -0.56,
+        0.32
+      ],
+      "oscilacion": {
+        "amp": 1.08,
+        "frec": 1.2
+      },
+      "viento": 1,
+      "cuando": [
+        "tarde"
+      ]
+    }
+  ],
+  "luces": [
+    {
+      "id": "farol-1",
+      "color": "#ffcc80",
+      "intensidad": 1.6,
+      "alcance": 16,
+      "posicion": [
+        -6,
+        2.2,
+        4
+      ],
+      "cuando": [
+        "noche",
+        "tarde"
+      ],
+      "parpadeo": 0.12
+    },
+    {
+      "id": "farol-2",
+      "color": "#ffb74d",
+      "intensidad": 1.4,
+      "alcance": 14,
+      "posicion": [
+        7,
+        2.2,
+        -3
+      ],
+      "cuando": [
+        "noche",
+        "tarde"
+      ],
+      "parpadeo": 0.12
+    }
+  ],
+  "sombras": {
+    "area": 34
+  },
+  "sonido": {
+    "musica": {
+      "id": "musica",
+      "src": "audio-prueba/musica-jardin.wav",
+      "volumen": 0.45
+    },
+    "bucles": [
+      {
+        "id": "viento",
+        "src": "audio-prueba/viento.wav",
+        "volumen": 0.25
+      },
+      {
+        "id": "grillos",
+        "src": "audio-prueba/grillos.wav",
+        "volumen": 0.2,
+        "cuando": [
+          "noche"
+        ]
+      }
+    ]
+  }
+}

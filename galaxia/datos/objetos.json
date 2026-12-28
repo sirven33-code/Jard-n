@@ -1,0 +1,24 @@
+{
+  "esquema": "galaxia-objetos/1",
+  "version": "1.0.0",
+  "objetos": [
+    {
+      "id": "flor-eterna",
+      "nombre": "Flor eterna",
+      "tipo": "principal",
+      "unico": true,
+      "descripcion": "Una flor que nunca se marchita mientras alguien la recuerde.",
+      "icono": "flor",
+      "color": "#ff80ab"
+    },
+    {
+      "id": "semilla-de-luz",
+      "nombre": "Semilla de luz",
+      "tipo": "material",
+      "maximo": 9,
+      "descripcion": "Una semilla diminuta que brilla como una luciérnaga.",
+      "icono": "semilla",
+      "color": "#c5e1a5"
+    }
+  ]
+}

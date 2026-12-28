@@ -1,0 +1,114 @@
+{
+  "id": "guardian-universo",
+  "nombre": "Guardián del Universo",
+  "titulo": "Personaje principal",
+  "color": "#ffcba4",
+  "altura": 1.85,
+  "cuerpo": {
+    "archivo": "cuerpo.webp",
+    "ancho": 613,
+    "alto": 1835
+  },
+  "retrato": {
+    "tile": [
+      408,
+      462
+    ],
+    "expresiones": {
+      "avergonzado": "expresiones/avergonzado.webp",
+      "curioso": "expresiones/curioso.webp",
+      "feliz": "expresiones/feliz.webp",
+      "molesto": "expresiones/molesto.webp",
+      "neutral": "expresiones/neutral.webp",
+      "pensativo": "expresiones/pensativo.webp",
+      "sorprendido": "expresiones/sorprendido.webp",
+      "tranquilo": "expresiones/tranquilo.webp"
+    },
+    "alias": {
+      "triste": "pensativo"
+    },
+    "parpadeo": "tranquilo",
+    "bocas": {
+      "A": {
+        "archivo": "bocas/A.webp",
+        "w": 71,
+        "h": 28
+      },
+      "F": {
+        "archivo": "bocas/F.webp",
+        "w": 74,
+        "h": 21
+      },
+      "I": {
+        "archivo": "bocas/I.webp",
+        "w": 66,
+        "h": 9
+      },
+      "L": {
+        "archivo": "bocas/L.webp",
+        "w": 76,
+        "h": 21
+      },
+      "M": {
+        "archivo": "bocas/M.webp",
+        "w": 80,
+        "h": 21
+      },
+      "O": {
+        "archivo": "bocas/O.webp",
+        "w": 36,
+        "h": 33
+      },
+      "S": {
+        "archivo": "bocas/S.webp",
+        "w": 75,
+        "h": 21
+      },
+      "U": {
+        "archivo": "bocas/U.webp",
+        "w": 72,
+        "h": 28
+      }
+    },
+    "visemas": {
+      "a": "A",
+      "e": "A",
+      "i": "I",
+      "o": "O",
+      "u": "U",
+      "m": "M",
+      "f": "F",
+      "l": "L",
+      "s": "S",
+      "r": "L"
+    },
+    "modo": "arriba",
+    "anclas": {
+      "neutral": [
+        216,
+        336
+      ],
+      "curioso": [
+        222,
+        328
+      ],
+      "pensativo": [
+        207,
+        343
+      ],
+      "molesto": [
+        198,
+        323
+      ],
+      "tranquilo": [
+        229,
+        328
+      ]
+    },
+    "mejillas": {
+      "dx": 80,
+      "dy": -28,
+      "r": 30
+    }
+  }
+}
